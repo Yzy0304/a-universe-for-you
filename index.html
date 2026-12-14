@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091923">
+<meta name="description" content="一封从星海寄来的信。">
+<title>赠你一整个宇宙 · A Universe for You</title>
+<style>
+:root {color-scheme:dark;--ink:#f5ede0;--gold:#dfbd87;--muted:#b0a99f;--line:#d5b48038;font-family:"Songti SC","Noto Serif SC",SimSun,serif}
+* {box-sizing:border-box}
+body {margin:0;background:#091923;color:var(--ink);overflow:hidden}
+button {font:inherit;color:inherit;cursor:pointer}
+button:focus-visible {outline:2px solid var(--gold);outline-offset:5px}
+[hidden] {display:none!important}
+.stage {position:relative;isolation:isolate;height:100vh;height:100dvh;min-height:360px;overflow:hidden}
+#sky {position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.shade {position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08151ebf,transparent 65%),linear-gradient(0deg,#050d15e8,transparent 29%);z-index:1}
+.frame {pointer-events:none;position:absolute;z-index:2;inset:24px;border:1px solid var(--line)}
+.frame::before,.frame::after {content:"";position:absolute;width:15px;height:15px;border:solid var(--gold)}
+.frame::before {top:-1px;left:-1px;border-width:1px 0 0 1px}
+.frame::after {right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+header,footer {position:absolute;z-index:3;left:4.6%;right:4.6%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {top:46px}
+footer {bottom:45px}
+.brand {display:flex;align-items:center;gap:12px;font:11px Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:#e2cfad}
+.brand i {font-style:normal;color:var(--gold);font-size:21px}
+.controls {display:flex;gap:9px}
+.utility {background:#0b1b26b8;border:1px solid var(--line);border-radius:30px;padding:9px 13px;font:12px system-ui;color:#e0d3bd;white-space:nowrap}
+.utility:hover,.utility[aria-pressed=true] {border-color:#d5b480a8;background:#20303a}
+.copy {z-index:3;position:absolute;left:8%;top:50%;width:min(42vw,590px);transform:translateY(-50%);pointer-events:none}
+.copy button {pointer-events:auto}
+.eyebrow {display:flex;align-items:center;gap:12px;margin:0 0 24px;color:var(--gold);font:11px Georgia,serif;letter-spacing:.3em;text-transform:uppercase}
+.eyebrow::before {content:"";height:1px;width:34px;background:#c7a56a}
+h1 {font-weight:400;line-height:1.12;font-size:clamp(64px,7.1vw,118px);letter-spacing:-.07em;margin:0;text-wrap:balance;text-shadow:0 5px 42px #01070e}
+h1 em {display:block;color:var(--gold);font-style:normal}
+.description {line-height:1.9;color:#ddd1bf;font-size:15px;letter-spacing:.1em;margin:28px 0 32px}
+.primary {min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:25px;border:1px solid #e6c79c;border-radius:2px;background:#e6c79c;color:#17212a;font-weight:bold;letter-spacing:.12em;padding:12px 22px;box-shadow:0 5px 32px #d5a56426;transition:background .2s}
+.primary:hover {background:#fae2ba}
+.primary:disabled {opacity:.65;cursor:wait}
+.primary span {font-size:17px}
+.chapters {display:flex;gap:19px;align-items:center;color:#bcb4a8;font:11px Georgia,serif;letter-spacing:.16em}
+.pips {display:flex;gap:7px}
+.pips i {display:block;width:20px;height:2px;background:#baa77c4d}
+.pips i.on {background:#e6c493;box-shadow:0 0 8px #e6c49378}
+.hint {color:#c4ad8b;font:12px system-ui;letter-spacing:.12em;text-align:right}
+.star-button {z-index:3;position:absolute;transform:translate(-50%,-50%);height:52px;width:52px;border:1px solid #e7cfa070;border-radius:50%;background:#122431b8;color:#ffe3ab;font-size:22px;box-shadow:0 0 26px #ffd49446}
+.star-button:hover {background:#514334;box-shadow:0 0 36px #ffd49490}
+dialog {width:min(calc(100% - 34px),516px);padding:clamp(23px,6vw,49px);background:#142430;color:var(--ink);border:1px solid #997d56;box-shadow:0 20px 100px #0009;max-height:86dvh;overflow:auto}
+dialog::backdrop {background:#04090bc5;backdrop-filter:blur(7px)}
+dialog h2 {font-size:clamp(29px,5vw,41px);font-weight:400;margin:10px 0 18px}
+dialog p:not(.eyebrow) {line-height:1.95;white-space:pre-line;color:#e9ddca}
+dialog .eyebrow {margin:0}
+dialog img {width:100%;max-height:260px;object-fit:cover;margin:4px 0 8px}
+.close {position:absolute;top:11px;right:11px;min-width:44px;min-height:44px;border:0;background:none;font:24px system-ui;color:var(--gold)}
+#finish {margin-top:13px}
+@media(max-width:730px) {
+  .frame {inset:12px}
+  header,footer {left:25px;right:25px}
+  header {top:max(24px,env(safe-area-inset-top))}
+  footer {bottom:max(25px,env(safe-area-inset-bottom))}
+  .brand {font-size:8px;letter-spacing:.15em;gap:5px}
+  .brand i {font-size:16px}
+  .controls {gap:5px}
+  .utility {padding:7px 9px;font-size:10px}
+  .shade {background:linear-gradient(0deg,#050e16 0%,#06111bea 17%,#07121a55 47%,transparent 68%)}
+  .copy {top:auto;bottom:68px;left:27px;right:27px;width:auto;transform:none}
+  h1 {font-size:clamp(38px,10.8vw,70px);letter-spacing:-.06em}
+  h1 em {display:inline}
+  .eyebrow {margin-bottom:12px;font-size:9px}
+  .description {font-size:13px;margin:11px 0 15px;letter-spacing:.05em}
+  .primary {min-height:42px;padding:8px 16px;font-size:14px}
+  .hint {font-size:10px;letter-spacing:0}
+  .chapters {font-size:9px;gap:7px}
+  .pips i {width:13px}
+}
+@media(max-height:540px) and (min-width:731px) {
+  h1 {font-size:clamp(45px,9vh,64px)}
+  .description {margin:12px 0 15px}
+  .eyebrow {margin-bottom:12px}
+  header {top:31px}
+  footer {bottom:31px}
+}
+@media(max-height:680px) and (max-width:730px) {
+  .copy {bottom:58px}
+  .description {margin:7px 0 10px}
+  h1 {font-size:clamp(32px,8.5vw,56px)}
+}
+@media(prefers-reduced-motion:reduce) {* {transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="shade"></div><div class="frame"></div>
+  <header>
+    <div class="brand"><i aria-hidden="true">✦</i> A Universe for You</div>
+    <div class="controls">
+      <button class="utility" id="sound" type="button" aria-pressed="false">♫ 声音关闭</button>
+      <button class="utility" id="skip" type="button">直接读信</button>
+    </div>
+  </header>
+  <section class="copy" aria-live="polite">
+    <p class="eyebrow" id="scene-label">01 / The Tide</p>
+    <h1 id="title">赠你一整个<em>宇宙</em></h1>
+    <p class="description" id="description">今晚，有一束星光沿着海面，漂到了你这里。</p>
+    <button id="next" class="primary" type="button">走向星海 <span aria-hidden="true">↗</span></button>
+  </section>
+  <div id="star-buttons" hidden></div>
+  <footer>
+    <div class="chapters"><span id="step">01 / 05</span><div class="pips" id="pips" aria-hidden="true"></div></div>
+    <span class="hint" id="hint">轻触海面，试试拨开星光</span>
+  </footer>
+  <dialog id="note" aria-labelledby="note-title">
+    <button class="close" id="close" type="button" aria-label="关闭">×</button>
+    <p class="eyebrow" id="note-label"></p>
+    <h2 id="note-title"></h2>
+    <img id="note-photo" alt="" hidden>
+    <p id="note-body"></p>
+    <button class="primary" id="finish" type="button">再看一次 <span aria-hidden="true">↺</span></button>
+  </dialog>
+</main>
+<script>
+// Personalize this section before sharing. Public Pages files can be read by anyone.
+const gift = {
+  christmas: true,
+  memories: [
+    { title: '一颗星，给平常的一天', text: '有些日子当时觉得很平常，后来再想起，连那天的光都记得。希望这颗星能让你想起一个这样的日子。' },
+    { title: '一颗星，给今天', text: '做这个瓶子的时候，我想过你会先点哪颗星。也许就是这一颗。' },
+    { title: '一颗星，留给以后', text: '希望以后还有很多值得记住的小事。等想起来的时候，我们可以再给它们找一颗星。' }
+  ],
+  letter: { title: '写给你', text: '把这个宇宙送给你。\n\n做它的时候，我一直在想，你打开瓶塞，看到第一朵玫瑰的那一刻，会是什么表情。光是想到这里，我就忍不住多试了几遍。\n\n希望今晚你看到它的时候，也能有那么一小会儿，觉得世界对你很好。\n\n愿你有个好梦。' }
+};
+
+const byId = id => document.getElementById(id);
+const canvas = byId('sky');
+const ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const scenes = [
+  ['The Tide','赠你一整个<em>宇宙</em>','今晚，有一束星光沿着海面，漂到了你这里。','走向星海','轻触海面，试试拨开星光'],
+  ['The Bottle','星海的<em>来信</em>','有人把想说的话，悄悄装进了这个瓶子。','打开漂流瓶','拖动玻璃瓶，看看里面的光'],
+  ['The Bloom','星光<em>开花了</em>','瓶子里藏着三朵玫瑰。现在，它们都归你。','去看看星星','轻触花瓣，把星光拨散'],
+  ['The Constellation','借你<em>三颗星</em>','每颗星里，都夹着一张小纸条。','去看最后一颗星','任选一颗亮星，打开纸条'],
+  ['Christmas Night','给你的<em>冬夜</em>','树顶那颗星亮着。我把最后一封信留在那里。','拆开最后的信','也可以轻触树顶的星']
+];
+const total = gift.christmas ? 5 : 4;
+let scene = 0, width, height, scale, cx, cy, compact;
+let sceneAt = performance.now(), canvasTime = 0, lastFrame = 0;
+let pointer = {x: -2000, y: -2000, time:-1}, drag = null, tilt = 0, targetTilt = 0;
+let transition = null, soundOn = false, audio, audioTimer, musicStep = 0;
+
+function random(seed) {
+  return () => {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+const rand = random(1711);
+const tau = Math.PI * 2;
+const lerp = (a,b,t) => a + (b-a)*t;
+const clamp = v => Math.max(0,Math.min(1,v));
+const smooth = v => { v=clamp(v); return v*v*(3-2*v); };
+const stars = Array.from({length:610}, () => ({
+  x:rand(),y:rand(),size:rand()**3*1.5+.16,glow:rand(),a:rand()*.72+.08
+}));
+const sparks = Array.from({length:760}, () => ({
+  x:(rand()-.5)*1.9,y:(rand()-.5)*2.2,z:rand()-.5,
+  a:rand()*tau,r:rand(),rate:rand(),size:rand()**2*2+.5
+}));
+const rings = [];
+const anchors = [[-.57,-.27],[.3,-.57],[.64,.35]];
+
+function flash(x,y,r,inner,outer) {
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,inner);g.addColorStop(1,outer);
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+}
+function path(points) {
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+}
+const nebula = document.createElement('canvas');
+function paintBackdrop() {
+  nebula.width=Math.min(width,1300);
+  nebula.height=Math.round(nebula.width*height/width);
+  const n=nebula.getContext('2d'), w=nebula.width,h=nebula.height;
+  const g=n.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#070f1e');g.addColorStop(.55,'#173540');g.addColorStop(.7,'#2e5055');g.addColorStop(.705,'#102d37');g.addColorStop(1,'#06121e');
+  n.fillStyle=g;n.fillRect(0,0,w,h);
+  const dust=random(1987);
+  for(let i=0;i<390;i++){
+    const x=dust()*w,y=h*(.72-.67*x/w)+(dust()+dust()+dust()-1.5)*h*.36;
+    const r=(.024+dust()*.13)*w;
+    const cloud=n.createRadialGradient(x,y,0,x,y,r);
+    const warm=dust()>.66;
+    cloud.addColorStop(0,warm?'#a18a6821':'#3c7c8b21');
+    cloud.addColorStop(1,'#3c7c8b00');
+    n.fillStyle=cloud;n.fillRect(x-r,y-r,2*r,2*r);
+  }
+  const horizon=Math.round(.7*h);
+  const coast=random(302);
+  for(let layer=0;layer<3;layer++){
+    n.beginPath();n.moveTo(0,horizon+8);
+    for(let x=0;x<=w+4;x+=4){
+      const ridge=Math.abs(Math.sin(x/w*12+layer))*6+Math.abs(Math.sin(x/w*27+layer*4))*5+coast()*2;
+      n.lineTo(x,horizon-ridge*(1-layer*.27));
+    }
+    n.lineTo(w,horizon+5);n.fillStyle=['#1a3339','#142c34','#112630'][layer];n.fill();
+  }
+}
+function onResize(){
+  const bounds=canvas.getBoundingClientRect();
+  width=bounds.width;height=bounds.height;compact=width<=730;
+  const ratio=Math.min(devicePixelRatio||1,1.8);
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  cx=width*(compact?.51:.705);cy=height*(compact?.345:.488);
+  scale=compact?Math.min(width*.35,height*.205):Math.min(width*.19,height*.305);
+  paintBackdrop();positionStars();
+}
+function drawSky(t){
+  ctx.drawImage(nebula,0,0,width,height);
+  const dusk=scene===2?'#bd6c6e22':scene===4?'#59a57820':'#e4b57922';
+  flash(cx,cy,scale*1.92,dusk,'#c99b5a00');
+  flash(width*.73,height*.685,width*.38,'#d6b78024','#99775200');
+  for(const s of stars){
+    const x=s.x*width,y=s.y*height*.7;
+    const a=s.a*(.76+.24*Math.sin(t*1.3+s.glow*44));
+    ctx.fillStyle=s.glow>.72?`rgba(255,218,161,${a})`:`rgba(177,216,231,${a})`;
+    ctx.fillRect(x,y,s.size,s.size);
+    if(s.size>1.36&&s.glow>.78) cross(x,y,3.6,s.a*.4);
+  }
+  const ocean=random(67);
+  const horizon=height*.704;
+  for(let i=0;i<292;i++){
+    const depth=ocean()**2, y=horizon+depth*(height-horizon);
+    const length=(ocean()**2*.12+.012)*width*(.27+depth);
+    const x=ocean()*width+Math.sin(t*.7+i)*depth*9;
+    const light=(1-Math.min(1,Math.abs(x-cx)/(width*.54)))*.29;
+    ctx.fillStyle=`rgba(${i%4===0?'214,177,120':'107,163,173'},${light*(.25+ocean()*.7)})`;
+    ctx.fillRect(x,y,length,.45+depth*1.1);
+  }
+}
+function cross(x,y,r,a){
+  ctx.fillStyle=`rgba(255,220,162,${a})`;
+  ctx.beginPath();ctx.moveTo(x-r,y);ctx.quadraticCurveTo(x,y-.36,x,y-r);
+  ctx.quadraticCurveTo(x+.36,y,x+r,y);ctx.quadraticCurveTo(x,y+.36,x,y+r);
+  ctx.quadraticCurveTo(x-.36,y,x-r,y);ctx.fill();
+}
+function bottleShape(){
+  ctx.beginPath();ctx.moveTo(-.20,-.78);ctx.lineTo(-.20,-.52);
+  ctx.bezierCurveTo(-.20,-.40,-.46,-.46,-.50,-.18);
+  ctx.lineTo(-.56,.62);ctx.quadraticCurveTo(-.57,.83,-.37,.87);
+  ctx.quadraticCurveTo(0,.93,.37,.87);ctx.quadraticCurveTo(.57,.83,.56,.62);
+  ctx.lineTo(.50,-.18);ctx.bezierCurveTo(.46,-.46,.20,-.40,.20,-.52);
+  ctx.lineTo(.20,-.78);ctx.closePath();
+}
+function bottleTransform(t){
+  return {x:cx,y:cy+Math.sin(t*.9)*scale*.045+(scene===0?scale*.02:0),
+    rotation:-.19+tilt+Math.sin(t*.8)*.034};
+}
+function drawBottle(t,opacity){
+  if(opacity<=0)return;
+  const b=bottleTransform(t),r=scale;
+  flash(b.x,b.y+r*.39,r*1.05,`rgba(241,188,118,${.23*opacity})`,'#dfa05c00');
+  ctx.save();ctx.globalAlpha=opacity;
+  ctx.translate(b.x,b.y);ctx.rotate(b.rotation);ctx.scale(r,r);
+  bottleShape();
+  let grad=ctx.createLinearGradient(-.54,0,.56,0);
+  [[0,'#9ac9c884'],[.085,'#527f8f72'],[.22,'#0b263c42'],[.48,'#8ea69b22'],[.77,'#a5b8ab2f'],[.94,'#80b3bb99'],[1,'#deeee0ad']].forEach(([s,c])=>grad.addColorStop(s,c));
+  ctx.fillStyle=grad;ctx.fill();
+  ctx.save();ctx.clip();
+  flash(.04,.45,.6,'#ffd19548','#e6a95f00');
+  for(let i=0;i<440;i++){
+    const s=sparks[i], angle=s.a+t*(.36+s.rate*.8);
+    const yy=s.y*.63+Math.sin(angle)*.07;
+    const xx=s.x*.57+Math.cos(angle)*.06;
+    ctx.fillStyle=i%6===0?'#fff0c8':'#e9b970b5';
+    ctx.fillRect(xx,yy,s.size/r*.80,s.size/r*.80);
+  }
+  ctx.strokeStyle='#efc58e53';ctx.lineWidth=.006;
+  for(let j=0;j<5;j++){
+    ctx.beginPath();
+    ctx.ellipse(.015,.39-j*.16,.46,.065,Math.sin(j)*.2,0,tau);
+    ctx.stroke();
+  }
+  ctx.restore();
+  bottleShape();ctx.lineWidth=.008;ctx.strokeStyle='#c6e6dc90';ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-.15,-.48);ctx.bezierCurveTo(-.2,-.35,-.39,-.37,-.41,-.09);
+  ctx.lineTo(-.46,.53);ctx.moveTo(.44,.12);ctx.lineTo(.48,.61);ctx.quadraticCurveTo(.48,.74,.30,.77);
+  ctx.strokeStyle='#e2f9f5a3';ctx.lineWidth=.018;ctx.lineCap='round';ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,.77,.43,.07,0,.08,3.06);ctx.strokeStyle='#d1ddd4a6';ctx.lineWidth=.014;ctx.stroke();
+  const cork=ctx.createLinearGradient(-.2,0,.2,0);
+  cork.addColorStop(0,'#473629');cork.addColorStop(.35,'#98724d');cork.addColorStop(.75,'#c49964');cork.addColorStop(1,'#614731');
+  ctx.fillStyle=cork;ctx.beginPath();ctx.moveTo(-.14,-.71);ctx.lineTo(-.185,-.935);
+  ctx.quadraticCurveTo(0,-.99,.185,-.935);ctx.lineTo(.14,-.71);ctx.fill();
+  ctx.beginPath();ctx.ellipse(0,-.93,.184,.041,0,0,tau);ctx.fillStyle='#c4a47b';ctx.fill();
+  const grain=random(34);
+  for(let i=0;i<90;i++){ctx.fillStyle=i%2?'#3a281d71':'#edd0a371';ctx.fillRect((grain()-.5)*.31,-.919+grain()*.15,.006+grain()*.013,.006);}
+  ctx.beginPath();ctx.roundRect(-.235,-.81,.47,.10,.041);ctx.strokeStyle='#c9e3d9c2';ctx.lineWidth=.013;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(0,-.796,.224,.042,0,0,tau);ctx.strokeStyle='#e1ede6ac';ctx.lineWidth=.009;ctx.stroke();
+  ctx.font='.10px Georgia';ctx.textAlign='center';ctx.fillStyle='#f8d5a4cd';ctx.fillText('✦',0,.3);ctx.font='.049px Georgia';ctx.fillText('F O R   Y O U',0,.47);
+  ctx.restore();
+}
+function rosePoints(){
+  const seed=random(144);
+  const points=[];
+  const heads=[[-.48,-.22,-.12,.74,-.19],[.46,-.16,-.08,.69,.29],[.02,-.56,.16,.98,-.06]];
+  heads.forEach(([x,y,z,sz,slant],head)=>{
+    for(let ring=0;ring<5;ring++){
+      const petals=[4,5,7,8,9][ring];
+      for(let petal=0;petal<petals;petal++){
+        const angle=petal*tau/petals+ring*2.39+head;
+        const span=tau/petals*.69;
+        const outer=(.17+ring*.08)*sz;
+        const inner=outer*(ring===0?.16:.39);
+        for(let p=0;p<85;p++){
+          const u=seed(),v=seed()*2-1;
+          const a=angle+v*span*(.18+.82*Math.sin(u*1.99))+.43*u;
+          const rr=lerp(inner,outer,u)*(1-.19*v*v);
+          const facing=sz*(.21*Math.sin(u*2.75)+.05*u-.044*ring)+.064*Math.pow(Math.abs(v),2)*u;
+          const px=Math.cos(a)*rr, py=Math.sin(a)*rr;
+          points.push({x:x+px+slant*facing,y:y+.77*py-.65*facing,z:z+.63*py+.75*facing,
+            kind:u>.86?1:0,light:seed(),size:seed()*.83+.28,ring});
+        }
+      }
+    }
+    for(let i=0;i<165;i++){
+      const u=seed(), dx=(seed()-.5)*.032;
+      points.push({x:lerp(x,0,u)+dx,y:lerp(y+.14,.94,u),z:lerp(z,0,u),kind:2,light:seed(),size:1,ring:0});
+    }
+  });
+  for(let leaf=0;leaf<5;leaf++){
+    const sign=leaf%2?1:-1;
+    for(let i=0;i<125;i++){
+      const u=seed(),v=(seed()-.5)*2, arc=Math.sin(u*Math.PI);
+      points.push({x:sign*(.11+u*(.31+leaf*.017)),y:.25+leaf*.105-u*.21+v*arc*.082,z:.044+v*arc*.13,
+        kind:2,light:seed(),size:.9,ring:0});
+    }
+  }
+  return points;
+}
+const rose=rosePoints();
+const tree=Array.from({length:2150},(_,i)=>{
+  const s=sparks[i%sparks.length],u=(i+.5)/2150;
+  const angle=u*79+s.a*.22;
+  const radius=(.035+.73*u)*(.3+.7*s.r);
+  return {x:Math.cos(angle)*radius,y:-.95+1.75*u,z:Math.sin(angle)*radius,kind:i%13===0?1:2,
+    light:s.rate,size:s.size*.76+.35,ring:Math.floor(u*4)};
+});
+function constellationPoint(i,t){
+  const s=sparks[i%sparks.length];
+  return {x:s.x*1.06+Math.cos(t*.5+s.a)*.07,y:s.y*.81+Math.sin(t*.5+s.a)*.05,
+    z:s.z*.6,kind:1,light:s.rate,size:s.size,ring:0};
+}
+function drawParticles(t){
+  if(scene<2)return;
+  const progress=transition?smooth((performance.now()-transition.start)/transition.duration):1;
+  const isRose=scene===2;
+  const target=isRose?rose:scene===4?tree:null;
+  const count=target?target.length:1600;
+  const yaw=reduced.matches?0:Math.sin(t*.65)*.37+tilt*.8;
+  const pitch=Math.sin(yaw), face=Math.cos(yaw);
+  const influence=clamp(1-(performance.now()-pointer.time)/1700);
+  const palettes=isRose?
+    [['#934153','#c66b7c','#ed9a9d'],['#cf7d85','#f6afa3','#ffe0b7'],['#466d62','#81a38a','#b2c59b']]:
+    [['#ad8d57','#debd82','#ffe4b2'],['#be9e6e','#e1bd85','#fff0c5'],['#36735f','#72a78e','#a2ccb1']];
+  ctx.save();
+  for(let i=0;i<count;i++){
+    const s=sparks[i%sparks.length];
+    const p=target?target[i]:constellationPoint(i,t);
+    let x=p.x*face+p.z*pitch,y=p.y,z=p.z*face-p.x*pitch;
+    const settle=smooth((progress-(isRose?.075*p.ring:0))*(isRose?1.45:1));
+    if(progress<1&&transition){
+      const prior=transition.from===2?rose[Math.floor(i/count*rose.length)]:
+        transition.from===3?constellationPoint(i,t):{x:.04+s.x*.1,y:-.62+s.y*.12};
+      const swing=Math.sin(settle*Math.PI);
+      x=lerp(prior.x,x,settle)+Math.cos(s.a)*s.r*swing*.65;
+      y=lerp(prior.y,y,settle)+Math.sin(s.a)*s.r*swing*.59;
+    }
+    const perspective=1/(1-z*.25);
+    let sx=cx+x*scale*perspective,sy=cy+y*scale*perspective;
+    if(influence&&!reduced.matches){
+      const dx=sx-pointer.x,dy=sy-pointer.y;
+      const force=Math.max(0,1-Math.hypot(dx,dy)/(scale*.45))*influence*.96;
+      sx+=dx*force;sy+=dy*force;
+    }
+    const size=p.size*(compact?.88:1.16)*perspective;
+    ctx.globalAlpha=(.31+.66*p.light)*(.73+.27*settle);
+    ctx.fillStyle=palettes[p.kind][Math.min(2,Math.floor(p.light*3))];
+    ctx.fillRect(sx,sy,size,size);
+  }
+  ctx.restore();
+  if(scene===3&&progress>.48) drawConstellation(progress);
+  if(scene===4&&progress>.66) {
+    const y=cy-scale*.99;
+    flash(cx,y,scale*.27,'#ffd69947','#ffc17e00');cross(cx,y,scale*.105,progress);
+  }
+}
+function drawConstellation(alpha){
+  ctx.save();ctx.globalAlpha=alpha;
+  const points=anchors.map(([x,y])=>[cx+x*scale,cy+y*scale]);
+  path(points);ctx.strokeStyle='#e1c48d68';ctx.setLineDash([3,7]);ctx.stroke();
+  for(const [x,y] of points)flash(x,y,scale*.43,'#fac98546','#f8c07c00');
+  ctx.restore();
+}
+function positionStars(){
+  document.querySelectorAll('.star-button').forEach(button=>{
+    const [x,y]=button.dataset.index==='tree'?[0,-.99]:anchors[Number(button.dataset.index)];
+    button.style.left=cx+x*scale+'px';button.style.top=cy+y*scale+'px';
+  });
+}
+function drawOrbits(t){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-.22);
+  for(let i=0;i<3;i++){
+    ctx.beginPath();ctx.ellipse(0,0,scale*(.95+i*.18),scale*(.75+i*.16),0,0,tau);
+    ctx.strokeStyle=i===0?'#dfba8130':'#acc7bc1c';ctx.setLineDash(i===1?[1,7]:[]);ctx.stroke();
+  }
+  for(let i=0;i<8;i++){
+    const a=i*tau/8+t*.025;
+    cross(Math.cos(a)*scale*1.13,Math.sin(a)*scale*.91,i%2?2:4,.5);
+  }
+  ctx.restore();
+}
+function drawRings(t){
+  for(let i=rings.length-1;i>=0;i--){
+    const ring=rings[i],age=t-ring.t;
+    if(age>1.35){rings.splice(i,1);continue;}
+    ctx.beginPath();ctx.ellipse(ring.x,ring.y,7+age*121,4+age*51,0,0,tau);
+    ctx.strokeStyle=`rgba(231,194,139,${.44*(1-age/1.35)})`;ctx.stroke();
+  }
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!width||now-lastFrame<24)return;
+  lastFrame=now;
+  canvasTime=reduced.matches?0:now/1000;
+  tilt=lerp(tilt,targetTilt,.11);
+  if(!drag)targetTilt*=.94;
+  drawSky(canvasTime);
+  drawOrbits(canvasTime);
+  if(scene<=1)drawBottle(canvasTime,1);
+  if(scene===2&&transition)drawBottle(canvasTime,1-clamp((now-sceneAt)/850));
+  drawParticles(canvasTime);
+  if(!reduced.matches)drawRings(canvasTime);
+}
+function addStar(label,index,callback){
+  const button=document.createElement('button');
+  button.type='button';button.className='star-button';button.dataset.index=index;
+  button.setAttribute('aria-label',label);button.title=label;button.textContent='✦';
+  button.addEventListener('click',callback);byId('star-buttons').append(button);
+}
+function showScene(next){
+  const from=scene;
+  scene=next;sceneAt=performance.now();
+  transition=next>=2?{from,start:sceneAt,duration:reduced.matches?1:next===2?2500:1500}:null;
+  const [label,title,description,action,hint]=scenes[next];
+  const final=next===total-1;
+  byId('scene-label').textContent=`0${next+1} / ${label}`;
+  byId('title').innerHTML=title;
+  byId('description').textContent=description;
+  byId('next').innerHTML=`${final?'拆开最后的信':action} <span aria-hidden="true">↗</span>`;
+  byId('hint').textContent=hint;
+  byId('step').textContent=`0${next+1} / 0${total}`;
+  byId('pips').innerHTML=Array.from({length:total},(_,i)=>`<i${i<=next?' class="on"':''}></i>`).join('');
+  const group=byId('star-buttons');group.replaceChildren();group.hidden=next<3;
+  if(next===3) gift.memories.forEach((memory,i)=>addStar(memory.title,i,()=>openNote(memory,`Star 0${i+1}`)));
+  if(next===4) addStar('打开树顶星星里的信','tree',openLetter);
+  positionStars();
+  if(soundOn&&next>=2)playAccent(next);
+}
+function openNote(note,label,final=false){
+  byId('note-label').textContent=label;byId('note-title').textContent=note.title;
+  byId('note-body').textContent=note.text;
+  const photo=byId('note-photo');
+  photo.hidden=!note.photo;
+  if(note.photo){photo.src=note.photo;photo.alt=note.photoAlt||note.title;}else{photo.removeAttribute('src');}
+  byId('finish').hidden=!final;
+  byId('note').showModal();
+}
+function openLetter(){openNote(gift.letter,'A Letter for You',true);}
+byId('next').addEventListener('click',()=>{
+  if(scene===total-1){openLetter();return;}
+  if(transition&&performance.now()-sceneAt<Math.min(transition.duration,1100))return;
+  showScene(scene+1);
+});
+byId('skip').addEventListener('click',openLetter);
+byId('close').addEventListener('click',()=>byId('note').close());
+byId('finish').addEventListener('click',()=>{byId('note').close();showScene(0);byId('next').focus();});
+byId('note').addEventListener('click',event=>{if(event.target===byId('note')){
+  const box=event.target.getBoundingClientRect();
+  if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)event.target.close();
+}});
+function interact(event){
+  pointer={x:event.clientX,y:event.clientY,time:performance.now()};
+}
+canvas.addEventListener('pointerdown',event=>{
+  interact(event);
+  if(!reduced.matches)rings.push({x:event.clientX,y:event.clientY,t:canvasTime});
+  if(scene===1&&Math.abs(event.clientX-cx)<scale*.78&&Math.abs(event.clientY-cy)<scale*1.15){
+    drag={x:event.clientX,moved:false};canvas.setPointerCapture(event.pointerId);
+  }
+});
+canvas.addEventListener('pointermove',event=>{
+  interact(event);
+  if(drag){
+    const dx=event.clientX-drag.x;
+    drag.moved ||= Math.abs(dx)>7;
+    targetTilt=Math.max(-.55,Math.min(.55,dx/110));
+  }
+});
+canvas.addEventListener('pointerup',event=>{
+  if(drag&&!drag.moved&&scene===1&&event.clientY<cy-scale*.44)showScene(2);
+  drag=null;
+});
+canvas.addEventListener('pointercancel',()=>{drag=null;});
+const chords=[[48,55,60,64,67,71],[45,52,57,60,64,67],[41,53,57,60,64,67],[43,50,55,59,62,67]];
+function tone(midi,at,level,length){
+  const osc=audio.createOscillator(), envelope=audio.createGain();
+  osc.type='sine';osc.frequency.value=440*2**((midi-69)/12);
+  envelope.gain.setValueAtTime(.0001,at);
+  envelope.gain.exponentialRampToValueAtTime(level,at+.10);
+  envelope.gain.exponentialRampToValueAtTime(.0001,at+length);
+  osc.connect(envelope).connect(audio.destination);
+  osc.start(at);osc.stop(at+length+.04);
+}
+function music(){
+  if(!soundOn)return;
+  const chord=chords[musicStep++%chords.length], at=audio.currentTime+.04;
+  tone(chord[0],at,.037,3.7);
+  [2,4,3,5,4,1].forEach((n,i)=>tone(chord[n],at+i*.53,.026,2.2));
+}
+function playAccent(current){
+  const at=audio.currentTime+(current===2?.28:.05);
+  [60,67,72,76,79,84].forEach((n,i)=>tone(n,at+i*.091,.035,2.5));
+}
+byId('sound').addEventListener('click',async()=>{
+  const button=byId('sound');
+  button.disabled=true;
+  try{
+    if(soundOn){soundOn=false;clearInterval(audioTimer);await audio.suspend();}
+    else{
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)throw new Error('Web Audio unavailable');
+      audio ||= new Audio();await audio.resume();soundOn=true;music();audioTimer=setInterval(music,3750);
+    }
+    button.textContent=soundOn?'♫ 声音开启':'♫ 声音关闭';
+    button.setAttribute('aria-pressed',String(soundOn));
+  }catch{button.textContent='声音不可用';}
+  finally{button.disabled=false;}
+});
+showScene(0);onResize();
+addEventListener('resize',onResize);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
