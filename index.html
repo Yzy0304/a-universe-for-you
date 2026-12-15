@@ -37,6 +37,11 @@ h1 em {display:block;color:var(--gold);font-style:normal}
 .description {line-height:1.9;color:#ddd1bf;font-size:15px;letter-spacing:.1em;margin:28px 0 32px}
 .primary {min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:25px;border:1px solid #e6c79c;border-radius:2px;background:#e6c79c;color:#17212a;font-weight:bold;letter-spacing:.12em;padding:12px 22px;box-shadow:0 5px 32px #d5a56426;transition:background .2s}
 .primary:hover {background:#fae2ba}
+.note-entries {display:grid;gap:13px}
+.note-entry {padding-top:11px;border-top:1px solid var(--line)}
+.note-entry time {display:block;margin-bottom:4px;color:var(--gold);font:11px Georgia,serif;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.note-entry p {margin:0}
+#note-body {margin:0 0 15px}
 .primary:disabled {opacity:.65;cursor:wait}
 .primary span {font-size:17px}
 .chapters {display:flex;gap:19px;align-items:center;color:#bcb4a8;font:11px Georgia,serif;letter-spacing:.16em}
@@ -116,7 +121,8 @@ dialog img {width:100%;max-height:260px;object-fit:cover;margin:4px 0 8px}
     <p class="eyebrow" id="note-label"></p>
     <h2 id="note-title"></h2>
     <img id="note-photo" alt="" hidden>
-    <p id="note-body"></p>
+    <p id="note-body" hidden></p>
+    <div class="note-entries" id="note-entries"></div>
     <button class="primary" id="finish" type="button">再看一次 <span aria-hidden="true">↺</span></button>
   </dialog>
 </main>
@@ -125,11 +131,46 @@ dialog img {width:100%;max-height:260px;object-fit:cover;margin:4px 0 8px}
 const gift = {
   christmas: true,
   memories: [
-    { title: '一颗迷路的星', text: '你知道这颗星为什么掉进瓶子里吗？\n它一听说要来见你，连路都没看。' },
-    { title: '星星的意见', text: '今晚的星星本来想比谁最亮。\n你一笑，它们说这比赛没法办了。' },
-    { title: '瓶底的小字', text: '这瓶星光没有保质期。\n用法是想我的时候打开。补充一下，不想的时候也行。' }
+    {
+      title: '喜欢你在旁边',
+      entries: [
+        ['2026-10-30', '在 Peet’s 自习。你看你的，我看我的。各学各的，也觉得有你在旁边真好。'],
+        ['2026-11-02', '手机丢了，我急得很。你陪我一起找。一转头就能看见你，我就没那么慌了。'],
+        ['2026-11-04', '在外面抱着看电视。两个人挨得很近。'],
+        ['2026-11-05', '一起去吃了自然味。真好吃。下次还想跟你去。']
+      ]
+    },
+    {
+      title: '又见到你了',
+      entries: [
+        ['2026-11-06', '晚上在 7-Eleven，我们抱了一下。'],
+        ['2026-11-08', '考完试去吃寿喜烧。锅里咕嘟咕嘟，我抬头看你。你今天的妆真好看。'],
+        ['2026-11-10', '你去广州了。刚分开，就开始想下次见面。'],
+        ['2026-11-14', '你回武汉了。晚上，我们在门外亲了一下。'],
+        ['2026-11-15', '晚饭找了一家好难吃的餐厅。晚上打了德州。那顿饭是真的难吃。']
+      ]
+    },
+    {
+      title: '小玫瑰和小牛油果',
+      entries: [
+        ['2026-11-17', '今天折了小玫瑰。纸在手里折来折去，最后真的有了花的样子。'],
+        ['2026-11-24', '我给你点了外卖，你也给我点了外卖。今天的饭都是对方点的。'],
+        ['2026-11-26', '你给我点了酸奶碗。吃了一口，真好吃。'],
+        ['2026-11-28', '小牛油果玩偶到了。小小一个。我不在的时候，让他陪着你。'],
+        ['2026-12-02', '开始连麦看《Off Campus》。耳机里一会儿是剧里的声音，一会儿是你的声音。']
+      ]
+    }
   ],
-  letter: { title: '写给比星星还亮的你', text: '本来想只送你一颗星，挑了半天，觉得哪颗给你都嫌少。干脆连海带星星，一起装进瓶子里。\n\n三朵玫瑰也有分工。一朵逗你笑，一朵陪你发会儿呆，最后一朵替我说晚安。\n\n说了这么多土话，其实有一句最简单。想到你会打开它，我做的时候就已经很开心了。\n\n晚安。今晚睡个好觉。' }
+  letter: {
+    title: '写在初雪之后',
+    text: '想把十二月这几天写给你。',
+    entries: [
+      ['2026-12-07', '你回来了，我去机场接你。隔着手机说了那么多话，那天终于能当面跟你说了。'],
+      ['2026-12-10', '一起去逛新开业的商场，吃了顿漂亮饭。端上来好看，吃起来也好吃。'],
+      ['2026-12-12', '外面在下雨。我们一整天都窝在一起。这样的雨天，我还想跟你过很多次。'],
+      ['2026-12-14', '下初雪了。你说，一起看初雪的人，会在一起很久很久。我把这句话写在最后。']
+    ]
+  }
 };
 
 const byId = id => document.getElementById(id);
@@ -471,12 +512,28 @@ function showScene(next){
 }
 function openNote(note,label,final=false){
   byId('note-label').textContent=label;byId('note-title').textContent=note.title;
-  byId('note-body').textContent=note.text;
+  const body=byId('note-body');
+  body.textContent=note.text||'';
+  body.hidden=!note.text;
+  const entries=note.entries.map(([date, text])=>{
+    const entry=document.createElement('div');
+    entry.className='note-entry';
+    const time=document.createElement('time');
+    time.dateTime=date;
+    time.textContent=date.replaceAll('-','.');
+    const paragraph=document.createElement('p');
+    paragraph.textContent=text;
+    entry.append(time,paragraph);
+    return entry;
+  });
+  byId('note-entries').replaceChildren(...entries);
   const photo=byId('note-photo');
   photo.hidden=!note.photo;
   if(note.photo){photo.src=note.photo;photo.alt=note.photoAlt||note.title;}else{photo.removeAttribute('src');}
   byId('finish').hidden=!final;
-  byId('note').showModal();
+  const dialog=byId('note');
+  dialog.showModal();
+  dialog.scrollTop=0;
 }
 function openLetter(){openNote(gift.letter,'A Letter for You',true);}
 byId('next').addEventListener('click',()=>{
